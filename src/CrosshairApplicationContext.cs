@@ -17,6 +17,12 @@ public sealed class CrosshairApplicationContext : ApplicationContext
     private readonly ToolStripMenuItem _settingsItem;
     private readonly ToolStripMenuItem _quitItem;
     private readonly System.Windows.Forms.Timer _saveTimer = new() { Interval = 400 };
+    // v1.9.3: coalesced overlay redraws. Every settings change (slider tick,
+    // color move) used to redraw the full-screen overlay at once — the same
+    // flood that lagged the color picker. Now at most one redraw per 33 ms
+    // (~30 fps), always with the latest settings; the settings window itself
+    // still refreshes immediately.
+    private readonly System.Windows.Forms.Timer _redrawTimer = new() { Interval = 33 };
     private IntPtr _trayIconHandle;
 
     public CrosshairApplicationContext(AppSettings settings)
@@ -43,6 +49,8 @@ public sealed class CrosshairApplicationContext : ApplicationContext
 
         _settingsForm = new SettingsForm(_settings);
         _overlay = new OverlayForm(_settings);
+        // Subscribed after _overlay exists: the lambda dereferences it.
+        _redrawTimer.Tick += (_, _) => { _redrawTimer.Stop(); _overlay.Redraw(); };
 
         _settingsForm.Changed += ApplySettings;
         _settingsForm.MoveModeChanged += moveMode =>
@@ -103,12 +111,21 @@ public sealed class CrosshairApplicationContext : ApplicationContext
         _settingsForm.Activate();
     }
 
+    /// <summary>Asks for an overlay redraw, coalesced to at most one per 33 ms.</summary>
+    private void RequestRedraw()
+    {
+        if (!_redrawTimer.Enabled)
+        {
+            _redrawTimer.Start();
+        }
+    }
+
     private void ApplySettings()
     {
         _settings.Clamped();
         _saveTimer.Stop();
         _saveTimer.Start();
-        _overlay.Redraw();
+        RequestRedraw();
         _settingsForm.RefreshFromSettings();
         // Tray texts follow the current language, like the settings window.
         string lang = _settings.Language;
@@ -123,8 +140,10 @@ public sealed class CrosshairApplicationContext : ApplicationContext
     private void Exit()
     {
         _saveTimer.Stop();
+        _redrawTimer.Stop();
         _settings.Save();
         _saveTimer.Dispose();
+        _redrawTimer.Dispose();
         _trayIcon.Visible = false;
         _trayIcon.Dispose();
         // BUG v1.0 : the HICON created by GetHicon was never destroyed.

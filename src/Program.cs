@@ -3,7 +3,7 @@ using System.Threading;
 namespace CrosshairOverlay;
 
 /// <summary>
-/// Crosshair Overlay 1.8.2 (final) — a small transparent crosshair overlay for windowed games.
+/// Crosshair Overlay 2.0.0 — a small transparent crosshair overlay for windowed games.
 /// Safe by design: no network, no admin rights, no hooks, no injection, no game memory access.
 /// It only draws a transparent window on top of the screen and saves its own settings.json.
 /// </summary>
@@ -18,8 +18,21 @@ internal static class Program
     {
         var settings = AppSettings.Load();
 
-        _instanceMutex = new Mutex(true, "CrosshairOverlay-SingleInstance", out bool createdNew);
-        if (!createdNew)
+        _instanceMutex = new Mutex(false, "CrosshairOverlay-SingleInstance", out _);
+        bool owned;
+        try
+        {
+            owned = _instanceMutex.WaitOne(0);
+        }
+        catch (AbandonedMutexException)
+        {
+            // v1.9.3: the previous instance crashed or was killed in the
+            // Task Manager, abandoning the mutex. WaitOne still hands us
+            // ownership in that case — without this catch the app crashed
+            // on relaunch instead of starting.
+            owned = true;
+        }
+        if (!owned)
         {
             MessageBox.Show(Strings.Get(settings.Language, "DejaEnCours"),
                 "Crosshair Overlay", MessageBoxButtons.OK, MessageBoxIcon.Information);

@@ -129,5 +129,12 @@ public sealed class RoundedButton : Button
             TextRenderer.DrawText(g, Text, Font, ClientRectangle, ForeColor,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
+        if (!Enabled)
+        {
+            // v1.9.3: a disabled button must read as disabled, not as a
+            // live swatch (the outline-color swatch when the outline is off).
+            using var dim = new SolidBrush(Color.FromArgb(140, 32, 32, 32));
+            g.FillPath(dim, path);
+        }
     }
 }

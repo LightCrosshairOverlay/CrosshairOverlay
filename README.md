@@ -10,7 +10,7 @@ A small, free and lightweight transparent crosshair overlay for windowed games.
 [![Stars](https://img.shields.io/github/stars/LightCrosshairOverlay/CrosshairOverlay)](https://github.com/LightCrosshairOverlay/CrosshairOverlay/stargazers)
 ![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D4)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
-![Size](https://img.shields.io/badge/size-~270%20KB-lightgrey)
+![Size](https://img.shields.io/badge/size-~295%20KB-lightgrey)
 
 **[Download CrosshairOverlay.exe](../../releases/latest)** · **[Website](https://lightcrosshairoverlay.github.io/CrosshairOverlay/)**
 
@@ -23,7 +23,7 @@ A small, free and lightweight transparent crosshair overlay for windowed games.
 Light Crosshair Overlay draws a small crosshair on top of your game, so you always have a
 precise aiming point — even in games that do not show one.
 
-It is a single `.exe`, about **270 KB**. No installer, no account, no network.
+It is a single `.exe`, about **295 KB**. No installer, no account, no network.
 Double-click it and it runs.
 
 ## ⚙️ How it works
@@ -38,7 +38,7 @@ That is all. There is nothing else to configure.
 ## ✨ Advantages
 
 - **💸 Totally free** — no payment, no ads, no account, no trial. Open source (MIT).
-- **🪶 Ultra light** — a single ~270 KB exe. No installer. No background service.
+- **🪶 Ultra light** — a single ~295 KB exe. No installer. No background service.
 - **⚡ ~0% CPU and RAM at rest** — the overlay only redraws when something changes.
   No polling, no threads, no network.
 - **🛡️ Safe and anti-cheat friendly** — no injection, no hooks, no game memory access,
@@ -47,8 +47,16 @@ That is all. There is nothing else to configure.
   game.
 - **🪟 Windowed and borderless games** — works on any windowed or borderless game.
   (It cannot draw over a fullscreen-exclusive game, by design.)
-- **🎯 14 shapes** — dot, plus, cross, circle, circle + dot, circle + cross, square,
-  diamond, triangle, T, plus + dot, plus + hole, horizontal line, vertical line.
+- **🎯 28 shapes** — dot, plus, cross, circle, circle + dot, circle + cross, square,
+  diamond, triangle, T, plus + dot, plus + hole, horizontal line, vertical line,
+  plus + hole + dot, corners, chevron, double ring, cross + dot, inverted T,
+  diamond + dot, circle + plus + dot, square + dot, square + plus, circle + cross,
+  inverted triangle, diamond + plus, double ring + dot.
+- **📏 Size 4 to 4000** — drag the slider or type an exact number; same for the
+  thickness (1 to 10). The aim point never moves when the size grows: only the
+  lines get longer.
+- **🎨 Built-in color picker** — pick any color with a live preview on the crosshair,
+  save your own colors, and choose the dark outline color.
 - **🌍 4 languages** — French, English, Russian, Spanish (full interface, saved in settings).
 - **🖱️ Movable** — drag it with the mouse (with the "Move with mouse" checkbox),
   or type exact X/Y coordinates, or center it with one click.

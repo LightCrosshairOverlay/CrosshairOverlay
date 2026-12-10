@@ -59,7 +59,12 @@ public sealed class OverlayForm : Form
             // SystemEvents can fire on another thread: marshal to the UI thread.
             BeginInvoke(() =>
             {
-                Bounds = SystemInformation.VirtualScreen;
+                // A monitor may have been unplugged: the saved position can
+                // now be off-screen, so clamp it before redrawing (v1.9.3).
+                var screen = SystemInformation.VirtualScreen;
+                _settings.X = Math.Clamp(_settings.X, screen.Left, screen.Right - 1);
+                _settings.Y = Math.Clamp(_settings.Y, screen.Top, screen.Bottom - 1);
+                Bounds = screen;
                 Redraw();
             });
         }
